@@ -1,0 +1,129 @@
+:root {
+	--navy: #002654;
+	--royal-blue: #003087;
+	--gold: #fdbb30;
+	--white: #ffffff;
+	--light: #f4f7fb;
+	--text: #102033;
+	--muted: #607086;
+	--shadow: 0 12px 30px rgba(0, 38, 84, 0.25);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	font-family: Arial, Helvetica, sans-serif;
+	background:
+		linear-gradient(135deg, rgba(0, 38, 84, 0.95), rgba(0, 48, 135, 0.9)),
+		var(--navy);
+	color: var(--text);
+}
+
+.hero {
+	text-align: center;
+	padding: 3rem 1rem 2rem;
+	color: var(--white);
+	border-bottom: 5px solid var(--gold);
+}
+
+.hero h1 {
+	margin: 0;
+	font-size: clamp(2rem, 5vw, 4rem);
+	letter-spacing: 1px;
+}
+
+.hero p {
+	margin-top: 0.75rem;
+	color: #d8e4f5;
+	font-size: 1.1rem;
+}
+
+main {
+	width: min(1100px, 92%);
+	margin: 2rem auto;
+}
+
+.players-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+	gap: 1rem;
+}
+
+.player-card {
+	background: var(--white);
+	border-radius: 16px;
+	overflow: hidden;
+	box-shadow: var(--shadow);
+	border: 2px solid transparent;
+	transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.player-card:hover {
+	transform: translateY(-4px);
+	border-color: var(--gold);
+}
+
+.player-button {
+	width: 100%;
+	border: none;
+	cursor: pointer;
+	background: var(--white);
+	color: var(--navy);
+	padding: 1.2rem;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	font-size: 1rem;
+	text-align: left;
+}
+
+.player-name {
+	font-weight: 800;
+	font-size: 1.05rem;
+}
+
+.jersey-number {
+	background: var(--gold);
+	color: var(--navy);
+	font-weight: 900;
+	padding: 0.35rem 0.65rem;
+	border-radius: 999px;
+	white-space: nowrap;
+}
+
+.player-details {
+	display: none;
+	padding: 0 1.2rem 1.2rem;
+	background: var(--light);
+	border-top: 1px solid #d7dfec;
+}
+
+.player-card.open .player-details {
+	display: block;
+}
+
+.player-details p {
+	margin: 0.75rem 0;
+	color: var(--muted);
+}
+
+.player-details strong {
+	color: var(--navy);
+}
+
+.loading,
+.error {
+	grid-column: 1 / -1;
+	text-align: center;
+	color: var(--white);
+	font-size: 1.2rem;
+}
+
+.error {
+	color: var(--gold);
+}

@@ -12,10 +12,7 @@ def startup() -> None:
 @app.get("/player_stats")
 def get_player_stats(player_name: str) -> dict[str, object] | dict[str, str]:
     with Session(engine) as session:
-        statement = (
-            select(Player)
-            .where(Player.player_name == player_name)
-        )
+        statement = select(Player).where(Player.player_name == player_name)
         result = session.exec(statement).first()
 
     if not result:
@@ -25,9 +22,9 @@ def get_player_stats(player_name: str) -> dict[str, object] | dict[str, str]:
         "player_name": result.player_name,
         "jersey_number": result.jersey_number,
         "position": result.position,
+        "shoots": result.shoots,
         "height": result.height,
         "weight": result.weight,
-        "birthplace": result.birthplace,
     }
 
 @app.get("/players")
@@ -40,6 +37,7 @@ def get_players(
             statement = statement.where(Player.position == position)
 
         results = session.exec(statement).all()
+
     if not results:
         return {"error": "No players found"}
     
@@ -48,9 +46,9 @@ def get_players(
             "player_name": result.player_name,
             "jersey_number": result.jersey_number,
             "position": result.position,
+            "shoots": result.shoots,
             "height": result.height,
             "weight": result.weight,
-            "birthplace": result.birthplace,
         }
         for result in results
     ]
